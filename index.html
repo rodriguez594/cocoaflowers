@@ -181,34 +181,34 @@ header.band{padding-top:12px !important;padding-bottom:24px}
 <script src="engine.js"></script>
 <script>
 {
-/* Stripe Payment Links (TEST mode). Key: kind-amount-option; "-pickup" = no stamp, "-delivery" = with frimærke (19 kr) */
+/* Stripe Payment Links (LIVE). Key: kind-amount-option; "-pickup" = no stamp, "-delivery" = with frimærke (19 kr) */
 const LINKS={
-"choc-1-pickup":"https://buy.stripe.com/test_4gMfZg5h0ciibfe5M0efC00","choc-1-delivery":"https://buy.stripe.com/test_dRm00i5h04PQfvu0rGefC01",
-"choc-2-pickup":"https://buy.stripe.com/test_bJe3cubFo6XYgzy7U8efC02","choc-2-delivery":"https://buy.stripe.com/test_dRmbJ038Sfuuaba8YcefC03",
-"choc-3-pickup":"https://buy.stripe.com/test_bJefZgfVEeqqgzyb6kefC04","choc-3-delivery":"https://buy.stripe.com/test_dRm28q9xg0zA1EE2zOefC05",
-"choc-5-pickup":"https://buy.stripe.com/test_4gMeVc9xg1DE2IIcaoefC06","choc-5-delivery":"https://buy.stripe.com/test_7sYdR8dNwaaacji1vKefC07",
-"choc-10-pickup":"https://buy.stripe.com/test_4gMaEW9xgcii0AA8YcefC08","choc-10-delivery":"https://buy.stripe.com/test_aFaaEW7p8fuu0AA6Q4efC09",
-"flow-1-pickup":"https://buy.stripe.com/test_eVqcN45h04PQ2II3DSefC0a","flow-1-delivery":"https://buy.stripe.com/test_9B66oG10Kgyycji5M0efC0b",
-"flow-2-pickup":"https://buy.stripe.com/test_dRm8wOfVEgyyerq6Q4efC0c","flow-2-delivery":"https://buy.stripe.com/test_7sYcN4dNw6XY5UU8YcefC0d",
-"flow-3-pickup":"https://buy.stripe.com/test_6oU7sKaBk6XYdnm1vKefC0e","flow-3-delivery":"https://buy.stripe.com/test_7sYeVc24Ogyy3MM2zOefC0f",
-"flow-5-pickup":"https://buy.stripe.com/test_28EeVc7p82HIcji1vKefC0g","flow-5-delivery":"https://buy.stripe.com/test_dRm6oG10K5TUcji7U8efC0h",
-"flow-10-pickup":"https://buy.stripe.com/test_dRmaEW7p8dmmbfeb6kefC0i","flow-10-delivery":"https://buy.stripe.com/test_dRmdR8gZIbee4QQgqEefC0j",
-"mix-2-1-pickup":"https://buy.stripe.com/test_6oU9AS10Kgyy2IIdesefC0k","mix-2-1-delivery":"https://buy.stripe.com/test_14A6oG6l4cii976a2gefC0l",
-"mix-3-1-pickup":"https://buy.stripe.com/test_dRmaEWdNweqq2IIgqEefC0m","mix-3-1-delivery":"https://buy.stripe.com/test_6oUfZg38S4PQcji4HWefC0n",
-"mix-3-2-pickup":"https://buy.stripe.com/test_8x29AS9xg9661EEb6kefC0o","mix-3-2-delivery":"https://buy.stripe.com/test_9B6eVc38Seqq4QQb6kefC0p",
-"mix-5-1-pickup":"https://buy.stripe.com/test_eVq5kC8tcdmmcjidesefC0q","mix-5-1-delivery":"https://buy.stripe.com/test_5kQfZg10Kbeecji8YcefC0r",
-"mix-5-2-pickup":"https://buy.stripe.com/test_00w4gybFoeqq3MM3DSefC0s","mix-5-2-delivery":"https://buy.stripe.com/test_cNi8wOgZI1DE9762zOefC0t",
-"mix-5-3-pickup":"https://buy.stripe.com/test_00w14maBk4PQcjia2gefC0u","mix-5-3-delivery":"https://buy.stripe.com/test_9B6eVceRA2HI6YY6Q4efC0v",
-"mix-5-4-pickup":"https://buy.stripe.com/test_14AaEWdNw3LM4QQ6Q4efC0w","mix-5-4-delivery":"https://buy.stripe.com/test_aFa00idNw966832a2gefC0x",
-"mix-10-1-pickup":"https://buy.stripe.com/test_cNiaEWdNw1DE2IIgqEefC0y","mix-10-1-delivery":"https://buy.stripe.com/test_28E5kC7p82HI3MM1vKefC0z",
-"mix-10-2-pickup":"https://buy.stripe.com/test_3cI14m38S4PQ3MMb6kefC0A","mix-10-2-delivery":"https://buy.stripe.com/test_bJefZg10Kgyyaba1vKefC0B",
-"mix-10-3-pickup":"https://buy.stripe.com/test_9B64gygZIgyy6YYb6kefC0C","mix-10-3-delivery":"https://buy.stripe.com/test_cNi9ASgZI1DE4QQa2gefC0D",
-"mix-10-4-pickup":"https://buy.stripe.com/test_4gM28qfVEeqq6YYdesefC0E","mix-10-4-delivery":"https://buy.stripe.com/test_14A6oGaBkaaa6YY6Q4efC0F",
-"mix-10-5-pickup":"https://buy.stripe.com/test_9B6fZg38Sdmm5UUb6kefC0G","mix-10-5-delivery":"https://buy.stripe.com/test_3cI6oGdNw9669760rGefC0H",
-"mix-10-6-pickup":"https://buy.stripe.com/test_14AaEW10Keqq3MM0rGefC0I","mix-10-6-delivery":"https://buy.stripe.com/test_7sYdR8bFodmmaba5M0efC0J",
-"mix-10-7-pickup":"https://buy.stripe.com/test_8x2fZgdNwaaafvu3DSefC0K","mix-10-7-delivery":"https://buy.stripe.com/test_6oU9ASfVEeqqerq2zOefC0L",
-"mix-10-8-pickup":"https://buy.stripe.com/test_14AbJ038S0zAaba8YcefC0M","mix-10-8-delivery":"https://buy.stripe.com/test_aFa3cu6l4dmmbfeb6kefC0N",
-"mix-10-9-pickup":"https://buy.stripe.com/test_6oU9AS8tcfuudnmcaoefC0O","mix-10-9-delivery":"https://buy.stripe.com/test_aFa00i24Odmmfvub6kefC0P"};
+"choc-1-pickup":"https://buy.stripe.com/fZu3co9Ke8qic7450FaEE00","choc-1-delivery":"https://buy.stripe.com/14A7sE1dI7meefceBfaEE01",
+"flow-1-pickup":"https://buy.stripe.com/aFa5kwf4y6iagnkfFjaEE02","flow-1-delivery":"https://buy.stripe.com/bJe6oA09EfSK2wu9gVaEE03",
+"choc-2-pickup":"https://buy.stripe.com/5kQ9AM9Ke7mec7478NaEE04","choc-2-delivery":"https://buy.stripe.com/eVqeV64pU21Uc7450FaEE05",
+"flow-2-pickup":"https://buy.stripe.com/4gM00c7C6dKC3Ay64JaEE06","flow-2-delivery":"https://buy.stripe.com/4gM8wI8GagWOefc0KpaEE07",
+"mix-2-1-pickup":"https://buy.stripe.com/9B600c8Ga4a22wu8cRaEE08","mix-2-1-delivery":"https://buy.stripe.com/9B68wI1dI8qi6MK78NaEE09",
+"choc-3-pickup":"https://buy.stripe.com/aFa9AMaOi6ia3Ay9gVaEE0a","choc-3-delivery":"https://buy.stripe.com/28EaEQg8C6iadb8gJnaEE0b",
+"flow-3-pickup":"https://buy.stripe.com/eVqcMY3lQ8qi3AyakZaEE0c","flow-3-delivery":"https://buy.stripe.com/dRm7sE4pU5e6gnk2SxaEE0d",
+"mix-3-1-pickup":"https://buy.stripe.com/3cIeV6bSmgWO2wu9gVaEE0e","mix-3-1-delivery":"https://buy.stripe.com/8x2fZacWqdKC9YW3WBaEE0f",
+"mix-3-2-pickup":"https://buy.stripe.com/5kQdR27C6fSKc742SxaEE0g","mix-3-2-delivery":"https://buy.stripe.com/28E5kw9Ke0XQdb8gJnaEE0h",
+"choc-5-pickup":"https://buy.stripe.com/14A6oA2hMayq4EC1OtaEE0i","choc-5-delivery":"https://buy.stripe.com/00w8wI7C6gWOdb82SxaEE0j",
+"flow-5-pickup":"https://buy.stripe.com/aFa28kbSm5e62wu3WBaEE0k","flow-5-delivery":"https://buy.stripe.com/4gM00c3lQ5e64EC2SxaEE0l",
+"mix-5-1-pickup":"https://buy.stripe.com/eVq6oAg8C7me3Ay50FaEE0m","mix-5-1-delivery":"https://buy.stripe.com/aFa8wI4pU4a2efcct7aEE0n",
+"mix-5-2-pickup":"https://buy.stripe.com/00w28k4pU21Udb864JaEE0o","mix-5-2-delivery":"https://buy.stripe.com/3cIbIUg8C7me1sqakZaEE0p",
+"mix-5-3-pickup":"https://buy.stripe.com/28E14g7C6fSKgnk9gVaEE0q","mix-5-3-delivery":"https://buy.stripe.com/eVq9AM9KefSK2wu78NaEE0r",
+"mix-5-4-pickup":"https://buy.stripe.com/3cI7sEe0u6ia6MKeBfaEE0s","mix-5-4-delivery":"https://buy.stripe.com/aFa5kw8Ga9umefc0KpaEE0t",
+"choc-10-pickup":"https://buy.stripe.com/00w5kw8Ga9umgnk64JaEE0u","choc-10-delivery":"https://buy.stripe.com/8x29AM6y20XQ5IG8cRaEE0v",
+"flow-10-pickup":"https://buy.stripe.com/28EbIU3lQcGy6MKdxbaEE0w","flow-10-delivery":"https://buy.stripe.com/4gMeV6e0ugWOefc2SxaEE0x",
+"mix-10-1-pickup":"https://buy.stripe.com/3cI4gsbSm35Yb3078NaEE0y","mix-10-1-delivery":"https://buy.stripe.com/00w6oAcWq5e6efc78NaEE0z",
+"mix-10-2-pickup":"https://buy.stripe.com/aFa7sEaOi6iagnkbp3aEE0A","mix-10-2-delivery":"https://buy.stripe.com/fZu14g1dI6ia6MKdxbaEE0B",
+"mix-10-3-pickup":"https://buy.stripe.com/6oUfZa7C66iadb864JaEE0C","mix-10-3-delivery":"https://buy.stripe.com/cNi9AMcWq9um9YWfFjaEE0D",
+"mix-10-4-pickup":"https://buy.stripe.com/14AeV68GagWO3Ayct7aEE0E","mix-10-4-delivery":"https://buy.stripe.com/28E9AM6y24a28US64JaEE0F",
+"mix-10-5-pickup":"https://buy.stripe.com/eVq3co6y2gWOb300KpaEE0G","mix-10-5-delivery":"https://buy.stripe.com/4gMbIU09EgWO1sqakZaEE0H",
+"mix-10-6-pickup":"https://buy.stripe.com/00w5kw2hMdKC4EC2SxaEE0I","mix-10-6-delivery":"https://buy.stripe.com/14A3co5tY8qi0ombp3aEE0J",
+"mix-10-7-pickup":"https://buy.stripe.com/7sYfZa8Ga8qidb864JaEE0K","mix-10-7-delivery":"https://buy.stripe.com/8x29AM09EbCugnk3WBaEE0L",
+"mix-10-8-pickup":"https://buy.stripe.com/7sYbIU9Ke4a2gnk2SxaEE0M","mix-10-8-delivery":"https://buy.stripe.com/cNiaEQ6y2gWO9YW50FaEE0N",
+"mix-10-9-pickup":"https://buy.stripe.com/6oUfZa3lQ8qi5IG0KpaEE0O","mix-10-9-delivery":"https://buy.stripe.com/eVqdR2aOi7me8US3WBaEE0P"};
 const NAMES={choc:"Marokkansk chokolade",flow:"Citronblomst"};
 const SIZES=[{g:1,p:90},{g:2,p:170},{g:3,p:250},{g:5,p:400},{g:10,p:750}];
 const STAMP=19;
