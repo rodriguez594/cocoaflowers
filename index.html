@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CocoaFlowers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a small, warm pixel-art sweets shop
+   IDEA a sweets counter: two items on display, you point at one and choose the weight
+   PICTURE the two pixel-art items, large, as the choice itself; pixel art only in the products
+   COLOUR white ground, cocoa brown ink and header, rose for selection, lemon for the pay button
+   TYPE Fraunces display + Work Sans text
+   LAYOUT laptop: two item cards left, order panel right; phone: title, gifts, panel stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0f0b);--ink:light-dark(#2b140d,#f6e8e2);--soft:light-dark(#7a5a50,#c2a69c);--cocoa:#3b1c12;--rose:#e8467a;--rose2:light-dark(#fff0f4,#33171f);--lemon:#ffd93b;--card:light-dark(#fbf7f5,#24150f);--line:light-dark(#eadfdb,#43302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.2vw,50px);text-wrap:balance;margin-bottom:10px}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
+h3{font-size:22px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--cocoa);color:#f6e8e2;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+nav .logo{font:600 21px Fraunces,Georgia,serif;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;opacity:.85;padding:6px 0}
+nav a.l:hover{opacity:1;text-decoration:underline}
+.lead{color:var(--soft);max-width:58ch;margin:0 0 28px;font-size:17px}
+.shop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.step{font-weight:600;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.step i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;flex:none}
+.gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gift{position:relative;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:18px;background:var(--card);padding:16px;cursor:pointer;transition:border-color .15s,transform .15s}
+.gift:hover{border-color:var(--rose)}
+.gift input{position:absolute;opacity:0;pointer-events:none}
+.gift .art{aspect-ratio:1;border-radius:12px;background:var(--rose2);display:grid;place-items:center;margin-bottom:12px}
+.gift .art svg{width:72%;height:72%;image-rendering:pixelated}
+.gift b{font:600 21px/1.15 Fraunces,Georgia,serif}
+.gift span{color:var(--soft);font-size:14px}
+.gift .tick{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;color:#fff;font-size:16px}
+.gift:has(input:checked){border-color:var(--rose);box-shadow:0 0 0 2px var(--rose);transform:translateY(-2px)}
+.gift:has(input:checked) .tick{background:var(--rose);border-color:var(--rose)}
+.gift:has(input:focus-visible){outline:3px solid var(--rose);outline-offset:3px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.sizes{display:grid;gap:8px;margin-bottom:22px}
+.sizes .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sizes .small{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.big .size{min-height:96px}
+.big .size b{font:600 30px/1.05 Fraunces,Georgia,serif}
+.big .size small{font-size:14px}
+.small .size{min-height:48px;flex-direction:row;gap:10px}
+.small .size b{font-size:16px}
+.test{margin-top:14px;padding:12px 14px;border-radius:12px;background:light-dark(#eaf6ff,#132433);border:1px dashed light-dark(#5b9bd5,#4a7aa6);font-size:14px;line-height:1.5}
+.test{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.test button{margin-top:0}
+.test code{font:600 15px ui-monospace,monospace;white-space:nowrap}
+.test button{font:inherit;font-weight:600;margin-top:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid light-dark(#5b9bd5,#4a7aa6);background:var(--bg);color:inherit;cursor:pointer}
+.size{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 2px;min-height:62px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.size b{font-size:18px;line-height:1.1;white-space:nowrap}
+.size small{font-size:13px;color:var(--soft);white-space:nowrap}
+.size:hover{border-color:var(--rose)}
+.size[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.size[aria-pressed=true] small{color:#fff}
+.size small.off{color:var(--rose);font-weight:600}
+.size[aria-pressed=true] small.off{color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.ship{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.ship label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:54px;cursor:pointer;background:var(--bg)}
+.ship input{width:20px;height:20px;accent-color:var(--rose);margin:0}
+.ship label:has(input:checked){border-color:var(--rose)}
+.ship b{display:block;line-height:1.2}
+.ship small{color:var(--soft);font-size:13px}
+.sum{border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.sum .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum .save{color:var(--rose)}
+.sum .tot{font:600 26px Fraunces,Georgia,serif;padding-top:6px}
+.pay{margin-top:16px;width:100%;min-height:56px;font:600 18px "Work Sans",sans-serif;background:var(--lemon);color:#2b140d;border:0;border-radius:14px;cursor:pointer;transition:filter .15s}
+.pay:hover{filter:brightness(1.05)}
+.pay:active{transform:translateY(1px)}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.ptable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ptable th,.ptable td{padding:12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.ptable th:first-child,.ptable td:first-child{text-align:left}
+.ptable thead th{font-weight:600;color:var(--soft);font-size:14px}
+.ptable td.s{color:var(--rose);font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps div{border-top:3px solid var(--rose);padding-top:12px}
+.steps p{margin:6px 0 0;color:var(--soft)}
+.coin{background:var(--lemon);color:#2b140d}
+.coin ul{margin:0 0 12px;padding-left:20px}
+.coin small{display:block;font-size:14px;color:#5a4210}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{margin:8px 0 0;color:var(--soft)}
+footer{background:var(--cocoa);color:#e2c8bf}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
+footer b{color:#fff}
+@media(prefers-reduced-motion:reduce){.gift{transition:none}.gift:has(input:checked){transform:none}}
+@media(max-width:900px){.shop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a.l{display:none}.two,.steps{grid-template-columns:minmax(0,1fr)}.gifts{gap:10px}.gift{padding:10px}.gift b{font-size:18px}.big .size b{font-size:26px}.ship{grid-template-columns:minmax(0,1fr)}.ptable th,.ptable td{padding:10px 4px;font-size:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#shop">CocoaFlowers</a>
+</div></nav>
+
+<header class="band" style="padding-top:clamp(20px,3vw,40px)" id="shop"><div class="wrap">
+  <form class="shop" id="order" novalidate>
+    <div>
+      <div class="gifts" role="radiogroup" aria-label="Product">
+        <label class="gift"><input type="radio" name="kind" id="kindChoc" value="choc" checked><span class="tick" aria-hidden="true">✓</span>
+          <span class="art"><svg data-s="choc" viewBox="0 0 32 32" aria-hidden="true"></svg></span>
+          <b>Moroccan chocolate</b></label>
+        <label class="gift"><input type="radio" name="kind" id="kindFlow" value="flow"><span class="tick" aria-hidden="true">✓</span>
+          <span class="art"><svg data-s="flow" viewBox="0 0 32 32" aria-hidden="true"></svg></span>
+          <b>Lemon flower</b></label>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="sizes" id="sizes" role="group" aria-label="Amount"><div class="big" id="szBig"></div><div class="small" id="szSmall"></div></div>
+      <div class="ship">
+        <label><input type="radio" name="ship" id="shipPick" value="pickup" checked><span><b>Pickup</b><small>Free</small></span></label>
+        <label><input type="radio" name="ship" id="shipDel" value="delivery"><span><b>Delivery</b><small>19 kr</small></span></label>
+      </div>
+      <div class="sum" id="sum"></div>
+      <button class="pay" type="submit" id="payBtn">Go to payment</button>
+      <div class="test" id="test"><b>Test mode</b> Card <code>4242 4242 4242 4242</code> <button type="button" id="copyCard">Copy</button></div>
+    </div>
+  </form>
+</div></header>
+
+
+<script>
+{
+/* Stripe Payment Links (TEST mode). Key: kind-grams-fulfilment */
+const LINKS={
+"choc-1-pickup":"https://buy.stripe.com/test_4gMfZg5h0ciibfe5M0efC00","choc-1-delivery":"https://buy.stripe.com/test_dRm00i5h04PQfvu0rGefC01",
+"choc-2-pickup":"https://buy.stripe.com/test_bJe3cubFo6XYgzy7U8efC02","choc-2-delivery":"https://buy.stripe.com/test_dRmbJ038Sfuuaba8YcefC03",
+"choc-3-pickup":"https://buy.stripe.com/test_bJefZgfVEeqqgzyb6kefC04","choc-3-delivery":"https://buy.stripe.com/test_dRm28q9xg0zA1EE2zOefC05",
+"choc-5-pickup":"https://buy.stripe.com/test_4gMeVc9xg1DE2IIcaoefC06","choc-5-delivery":"https://buy.stripe.com/test_7sYdR8dNwaaacji1vKefC07",
+"choc-10-pickup":"https://buy.stripe.com/test_4gMaEW9xgcii0AA8YcefC08","choc-10-delivery":"https://buy.stripe.com/test_aFaaEW7p8fuu0AA6Q4efC09",
+"flow-1-pickup":"https://buy.stripe.com/test_eVqcN45h04PQ2II3DSefC0a","flow-1-delivery":"https://buy.stripe.com/test_9B66oG10Kgyycji5M0efC0b",
+"flow-2-pickup":"https://buy.stripe.com/test_dRm8wOfVEgyyerq6Q4efC0c","flow-2-delivery":"https://buy.stripe.com/test_7sYcN4dNw6XY5UU8YcefC0d",
+"flow-3-pickup":"https://buy.stripe.com/test_6oU7sKaBk6XYdnm1vKefC0e","flow-3-delivery":"https://buy.stripe.com/test_7sYeVc24Ogyy3MM2zOefC0f",
+"flow-5-pickup":"https://buy.stripe.com/test_28EeVc7p82HIcji1vKefC0g","flow-5-delivery":"https://buy.stripe.com/test_dRm6oG10K5TUcji7U8efC0h",
+"flow-10-pickup":"https://buy.stripe.com/test_dRmaEW7p8dmmbfeb6kefC0i","flow-10-delivery":"https://buy.stripe.com/test_dRmdR8gZIbee4QQgqEefC0j"};
+const NAMES={choc:"Moroccan chocolate",flow:"Lemon flower"};
+const SIZES=[{g:1,p:90},{g:2,p:170},{g:3,p:250},{g:5,p:400},{g:10,p:750}];
+const DELIVERY=19;
+const N=32,OUT="#2a160c";
+const grid=()=>Array.from({length:N},()=>Array(N).fill(null));
+const put=(G,x,y,c)=>{if(x>=0&&y>=0&&x<N&&y<N)G[y][x]=c};
+/* filled ellipse lit from the top left: cols = [highlight, base, shadow] */
+const ell=(G,cx,cy,rx,ry,rot,cols,rib)=>{const c=Math.cos(rot),s=Math.sin(rot);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const px=x+.5-cx,py=y+.5-cy,u=(px*c+py*s)/rx,v=(-px*s+py*c)/ry;
+    if(u*u+v*v<=1){const l=(px+py)/(rx+ry);let col=l<-.42?cols[0]:l>.28?cols[2]:cols[1];if(rib&&Math.abs(v)<.2&&Math.abs(u)<.85)col=rib;G[y][x]=col}}};
+const line=(G,x0,y0,x1,y1,w,cols)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0)*2);
+  for(let i=0;i<=n;i++){const t=i/n,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t;for(let k=0;k<w;k++){put(G,Math.round(x)+k,Math.round(y),k===0?cols[0]:cols[1])}}};
+const outline=G=>{const O=G.map(r=>r.slice());for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!G[y][x]){
+  if([[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>G[y+dy]?.[x+dx]&&G[y+dy][x+dx]!==OUT))O[y][x]=OUT}return O};
+
+const chocolate=()=>{const G=grid();
+  const sq=["#a0603a","#7a4126","#5a2c18"],groove="#43200f";
+  for(let y=2;y<=11;y++)for(let x=6;x<=25;x++){const lx=(x-6)%7,ly=(y-2)%5;
+    if(lx===6||ly===4){G[y][x]=groove;continue}
+    G[y][x]=(lx===0||ly===0)?sq[0]:(lx===5||ly===3)?sq[2]:sq[1]}
+  /* foil */
+  for(let x=6;x<=25;x++){G[12][x]=x%3===0?"#fff1a8":"#e9b430";G[13][x]=x%4===1?"#f6d063":"#b9861c"}
+  /* paper wrapper */
+  for(let y=14;y<=29;y++)for(let x=6;x<=25;x++){let c="#1e57b8";if(x<=7)c="#3a7ad6";if(x>=24)c="#153f86";if(y===29)c="#153f86";G[y][x]=c}
+  for(let x=8;x<=23;x++){G[15][x]="#e9b430";G[28][x]="#b9861c"}for(let y=15;y<=28;y++){G[y][8]="#f6d063";G[y][23]="#b9861c"}
+  /* zellige star */
+  const cx=16,cy=21.5,star=(r1,r2)=>(x,y)=>{const dx=Math.abs(x+.5-cx),dy=Math.abs(y+.5-cy);return Math.max(dx,dy)<=r1||dx+dy<=r2};
+  const layers=[[3.6,6.2,"#ffffff"],[2.7,4.8,"#2fb7c4"],[1.8,3.2,"#ffffff"],[1,1.8,"#e9b430"]];
+  for(const[r1,r2,c]of layers){const f=star(r1,r2);for(let y=16;y<=27;y++)for(let x=9;x<=22;x++)if(f(x,y))G[y][x]=c}
+  for(const[x,y]of[[10,17],[21,17],[10,26],[21,26]])G[y][x]="#2fb7c4";
+  return outline(G)};
+
+const lemonFlower=()=>{const G=grid();
+  line(G,3,30,26,3,2,["#7d9a3a","#4f6b22"]);
+  ell(G,9.5,19.5,6,2.4,.75,["#8fd16a","#55a63c","#2f7a2c"],"#2f7a2c");
+  ell(G,25.5,14,5,2.2,-.55,["#8fd16a","#55a63c","#2f7a2c"],"#2f7a2c");
+  line(G,15,16,17,19,1,["#4f6b22","#4f6b22"]);
+  ell(G,19.5,23.5,7.4,5.4,-.35,["#fff6b0","#ffd93b","#dca000"]);
+  put(G,26,21,"#b98a00");put(G,27,20,"#8a9a2a");put(G,12,26,"#e5b400");
+  put(G,16,21,"#ffffff");put(G,17,20,"#ffffff");
+  const bloom=(cx,cy)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;
+      ell(G,cx+Math.cos(a)*3,cy+Math.sin(a)*3,2.5,2.3,a,["#ffffff","#fbf3ea","#e8cfdc"])}
+    ell(G,cx,cy,1.7,1.7,0,["#fff3a6","#ffd93b","#e8a400"]);
+    for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2+.63;put(G,Math.round(cx+Math.cos(a)*2.3-.5),Math.round(cy+Math.sin(a)*2.3-.5),"#e08a1e")}};
+  bloom(9,9);bloom(22,6.5);
+  return outline(G)};
+
+const SPR={choc:chocolate(),flow:lemonFlower()};
+/* one rect per horizontal run of a colour */
+const svgOf=G=>G.map((row,y)=>{let o="",x=0;while(x<N){const c=row[x];let e=x;while(e+1<N&&row[e+1]===c)e++;if(c)o+=`<rect x="${x}" y="${y}" width="${e-x+1}" height="1.04" fill="${c}"/>`;x=e+1}return o}).join("");
+document.querySelectorAll("svg[data-s]").forEach(s=>{s.setAttribute("shape-rendering","crispEdges");s.innerHTML=svgOf(SPR[s.dataset.s])});
+
+const pct=s=>Math.round((1-s.p/(s.g*90))*100);
+const kr=v=>v.toLocaleString("da-DK",{maximumFractionDigits:2})+" kr";
+const st={kind:"choc",g:1,ship:"pickup"};
+
+
+const sizesEl=document.getElementById("sizes");
+const btn=s=>`<button type="button" class="size" data-g="${s.g}" aria-pressed="false"><b>${s.g}</b><small>${kr(s.p)}</small><small class="off">${pct(s)?"−"+pct(s)+" %":"&nbsp;"}</small></button>`;
+document.getElementById("szBig").innerHTML=SIZES.filter(s=>s.g<=3).map(btn).join("");
+document.getElementById("szSmall").innerHTML=SIZES.filter(s=>s.g>3).map(btn).join("");
+sizesEl.addEventListener("click",e=>{const b=e.target.closest(".size");if(b){st.g=+b.dataset.g;render()}});
+document.querySelectorAll("input[name=kind]").forEach(r=>r.addEventListener("change",()=>{st.kind=r.value;render()}));
+document.querySelectorAll("input[name=ship]").forEach(r=>r.addEventListener("change",()=>{st.ship=r.value;render()}));
+
+const render=()=>{
+  const s=SIZES.find(x=>x.g===st.g),ship=st.ship==="delivery"?DELIVERY:0,d=pct(s);
+  sizesEl.querySelectorAll(".size").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.g===st.g));
+  document.getElementById("sum").innerHTML=
+    `<span>${NAMES[st.kind]} · ${s.g}</span><span class="n">${kr(s.p)}</span>`+
+    (d?`<span class="save">Discount</span><span class="n save">${d} % off</span>`:"")+
+    `<span>${st.ship==="delivery"?"Delivery":"Pickup"}</span><span class="n">${ship?kr(ship):"Free"}</span>`+
+    `<span class="tot">Total</span><span class="n tot">${kr(s.p+ship)}</span>`;
+  document.getElementById("payBtn").textContent=`Pay ${kr(s.p+ship)}`;
+};
+
+document.getElementById("order").addEventListener("submit",e=>{
+  e.preventDefault();
+  const url=LINKS[`${st.kind}-${st.g}-${st.ship}`];if(!url)return;
+  const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+});
+
+const TEST=Object.values(LINKS)[0].includes("/test_");
+if(!TEST)document.getElementById("test").remove();
+else document.getElementById("copyCard").addEventListener("click",async e=>{try{await navigator.clipboard.writeText("4242424242424242");e.target.textContent="Copied"}catch{e.target.textContent="Copy failed, type it in"}});
+render();
+}
+</script>
+</body>
+</html>
