@@ -17,6 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0f0b);--ink:light-dark(#2b140d,#f6e8e2);--soft:light-dark(#7a5a50,#c2a69c);--cocoa:#3b1c12;--rose:#e8467a;--rose2:light-dark(#fff0f4,#33171f);--lemon:#ffd93b;--card:light-dark(#fbf7f5,#24150f);--line:light-dark(#eadfdb,#43302a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+button,label,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
@@ -38,10 +39,11 @@ nav a.l:hover{opacity:1;text-decoration:underline}
 .gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .gift .art.duo{display:flex;align-items:stretch;gap:0}
 .gift .art.duo svg{width:50%;height:100%;padding:4%;aspect-ratio:auto}
-.regen{font:600 15px "Work Sans",sans-serif;margin-top:12px;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.regen{margin-top:12px;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .regen:hover{border-color:var(--rose)}
 .regen:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
-.regen svg{width:18px;height:18px}
+.regen svg{width:22px;height:22px}
+.regen:active svg{transform:rotate(90deg)}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
 .split[hidden]{display:none}
 .split div{display:flex;align-items:center;justify-content:space-between;gap:6px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg)}
@@ -52,13 +54,12 @@ nav a.l:hover{opacity:1;text-decoration:underline}
 .split button:hover:not(:disabled){border-color:var(--rose)}
 .split button:disabled{opacity:.35;cursor:default}
 .size:disabled{opacity:.35;cursor:not-allowed}
-@media(max-width:600px){.gifts{gap:8px}.gift .tick{width:24px;height:24px;top:8px;right:8px;font-size:13px}.split{grid-template-columns:minmax(0,1fr)}}
 .gift{position:relative;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:18px;background:var(--card);padding:16px;cursor:pointer;transition:border-color .15s,transform .15s}
 .gift:hover{border-color:var(--rose)}
 .gift input{position:absolute;opacity:0;pointer-events:none}
 .gift .art{aspect-ratio:1;border-radius:12px;background:var(--card);overflow:hidden;display:grid;place-items:center;margin-bottom:12px}
 .gift .art svg{width:100%;height:100%;padding:14%;image-rendering:pixelated}
-.gift b{font:600 21px/1.15 Fraunces,Georgia,serif}
+.gift b{font:600 21px/1.15 Fraunces,Georgia,serif;overflow-wrap:break-word}
 .gift span{color:var(--soft);font-size:14px}
 .gift .tick{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;color:#fff;font-size:16px}
 .gift:has(input:checked){border-color:var(--rose);box-shadow:0 0 0 2px var(--rose);transform:translateY(-2px)}
@@ -73,11 +74,6 @@ nav a.l:hover{opacity:1;text-decoration:underline}
 .big .size small{font-size:14px}
 .small .size{min-height:48px;flex-direction:row;gap:10px}
 .small .size b{font:700 18px/1 Silkscreen,ui-monospace,monospace}
-.test{margin-top:14px;padding:12px 14px;border-radius:12px;background:light-dark(#eaf6ff,#132433);border:1px dashed light-dark(#5b9bd5,#4a7aa6);font-size:14px;line-height:1.5}
-.test{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.test button{margin-top:0}
-.test code{font:600 15px ui-monospace,monospace;white-space:nowrap}
-.test button{font:inherit;font-weight:600;margin-top:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid light-dark(#5b9bd5,#4a7aa6);background:var(--bg);color:inherit;cursor:pointer}
 .size{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 2px;min-height:62px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .size b{font-size:18px;line-height:1.1;white-space:nowrap}
 .size small{font-size:13px;color:var(--soft);white-space:nowrap}
@@ -122,7 +118,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 footer b{color:#fff}
 @media(prefers-reduced-motion:reduce){.gift{transition:none}.gift:has(input:checked){transform:none}}
 @media(max-width:900px){.shop{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav a.l{display:none}.two,.steps{grid-template-columns:minmax(0,1fr)}.gifts{gap:10px}.gift{padding:10px}.gift b{font-size:18px}.big .size b{font-size:28px}.ship{grid-template-columns:minmax(0,1fr)}.ptable th,.ptable td{padding:10px 4px;font-size:14px}}
+@media(max-width:600px){.big .size b{font-size:28px}.ship{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.band{padding-left:12px;padding-right:12px}
+header.band{padding-top:12px !important;padding-bottom:24px}
+.shop{gap:14px}
+.gifts{gap:8px}
+.gift{padding:6px 6px 10px;border-radius:14px}
+.gift .art{margin-bottom:8px;border-radius:10px}
+.gift b{font-size:14px;line-height:1.2;text-align:center}
+.gift .tick{width:22px;height:22px;top:4px;right:4px;font-size:12px}
+.gift:has(input:checked){transform:none}
+.regen{margin-top:8px;width:44px;height:44px}
+.panel{padding:0;border:0;background:none}
+.sizes{gap:6px;margin-bottom:14px}
+.big .size{min-height:78px}
+.split{grid-template-columns:minmax(0,1fr);margin-bottom:14px}
+.ship{margin-bottom:14px}
+.sum{font-size:14px}
+.sum .tot{font-size:22px}
+.pay{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));box-shadow:0 8px 24px #2b140d40;z-index:4}
+}
 </style>
 </head>
 <body>
@@ -144,7 +160,7 @@ footer b{color:#fff}
           <span class="art duo"><svg data-s="choc" viewBox="0 0 32 32" aria-hidden="true"></svg><svg data-s="flow" viewBox="0 0 32 32" aria-hidden="true"></svg></span>
           <b>Begge</b></label>
       </div>
-      <button type="button" class="regen" id="regen"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 1h4v1h1v2H6V2H2v1H1V2h1zM5 3h3v1H5zM0 4h3v1H0zM1 5h1v1h4V5h1v1H6v1H2V6H1z"/></svg>Generér nye</button>
+      <button type="button" class="regen" id="regen" aria-label="Generér nye" title="Generér nye"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 1h4v1h1v2H6V2H2v1H1V2h1zM5 3h3v1H5zM0 4h3v1H0zM1 5h1v1h4V5h1v1H6v1H2V6H1z"/></svg></button>
     </div>
     <div class="panel">
       <div class="sizes" id="sizes" role="group" aria-label="Antal"><div class="big" id="szBig"></div><div class="small" id="szSmall"></div></div>
@@ -157,7 +173,6 @@ footer b{color:#fff}
       </div>
       <div class="sum" id="sum"></div>
       <button class="pay" type="submit" id="payBtn">Gå til betaling</button>
-      <div class="test" id="test"><b>Testtilstand</b> Kort <code>4242 4242 4242 4242</code> <button type="button" id="copyCard">Kopiér</button></div>
     </div>
   </form>
 </div></header>
@@ -228,7 +243,7 @@ const render=()=>{
   document.getElementById("cMinus").disabled=document.getElementById("fPlus").disabled=st.c<=1;
   document.getElementById("cPlus").disabled=document.getElementById("fMinus").disabled=f<=1;
   document.getElementById("sum").innerHTML=
-    (mix?`<span>Marokkansk chokolade · ${st.c} + Citronblomst · ${f}</span>`:`<span>${NAMES[st.kind]} · ${s.g}</span>`)+`<span class="n">${kr(s.p)}</span>`+
+    (mix?`<span>${st.c} chokolade + ${f} citronblomst${f>1?"er":""}</span>`:`<span>${NAMES[st.kind]} · ${s.g}</span>`)+`<span class="n">${kr(s.p)}</span>`+
     (d?`<span class="save">Rabat</span><span class="n save">${d} % rabat</span>`:"")+
     (ship?`<span>Levering</span><span class="n">${kr(ship)}</span>`:"")+
     `<span class="tot">I alt</span><span class="n tot">${kr(s.p+ship)}</span>`;
@@ -242,9 +257,6 @@ document.getElementById("order").addEventListener("submit",e=>{
   const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 });
 
-const TEST=Object.values(LINKS)[0].includes("/test_");
-if(!TEST)document.getElementById("test").remove();
-else document.getElementById("copyCard").addEventListener("click",async e=>{try{await navigator.clipboard.writeText("4242424242424242");e.target.textContent="Kopieret"}catch{e.target.textContent="Skriv det selv"}});
 render();
 }
 </script>
