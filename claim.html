@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your CocoaFlowers</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm receipt counter: your pieces, laid out, ready to take home
+   IDEA a certificate card per piece, numbered like a print edition
+   PICTURE each generated artwork large on its own coloured ground
+   COLOUR shop palette: white, cocoa, rose for actions, lemon for the main download
+   TYPE Fraunces names, Silkscreen numbers, Work Sans text
+   LAYOUT auto-fit grid of cards, one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0f0b);--ink:light-dark(#2b140d,#f6e8e2);--soft:light-dark(#7a5a50,#c2a69c);--cocoa:#3b1c12;--rose:#e8467a;--lemon:#ffd93b;--card:light-dark(#fbf7f5,#24150f);--line:light-dark(#eadfdb,#43302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+nav{background:var(--cocoa);color:#f6e8e2;padding:12px max(5vw,16px)}
+nav a{font:600 21px Fraunces,Georgia,serif;text-decoration:none;color:inherit}
+main{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px) 60px}
+h1{font:600 clamp(28px,3.6vw,42px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.btn{font:600 16px "Work Sans",sans-serif;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}
+.btn:hover{border-color:var(--rose)}
+.btn.main{background:var(--lemon);border-color:var(--lemon);color:#2b140d}
+.btn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card svg{width:100%;aspect-ratio:1;border-radius:12px;display:block;image-rendering:pixelated}
+.no{font:700 22px Silkscreen,ui-monospace,monospace;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.no span{font:600 16px Fraunces,Georgia,serif}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14px}
+dt{color:var(--soft)}dd{margin:0;text-align:right}
+.card .btn{margin-top:auto;width:100%}
+.test{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:light-dark(#eaf6ff,#132433);border:1px dashed light-dark(#5b9bd5,#4a7aa6);margin-left:8px;vertical-align:middle}
+.empty{max-width:520px}
+.empty a{color:var(--rose);font-weight:600}
+</style>
+</head>
+<body>
+<nav><a href="./">CocoaFlowers</a></nav>
+<main id="main">
+  <div class="empty" id="empty">
+    <h1>Nothing to show here yet</h1>
+    <p class="sub">This page opens after checkout, with your numbered pieces ready to download. <a href="./">Go to the shop</a></p>
+  </div>
+</main>
+<script src="engine.js"></script>
+<script>
+{
+const E=window.CocoaEngine;
+const q=new URLSearchParams(location.search);
+const kind=q.get("p"),n=+q.get("n"),id=q.get("id")||"";
+const ok=E.NAMES[kind]&&[1,2,3,5,10].includes(n)&&/^cs_(test|live)_[A-Za-z0-9]{10,}$/.test(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+
+const toPng=p=>new Promise(res=>{const S=1024,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");
+  x.fillStyle=p.back;x.fillRect(0,0,S,S);E.draw(x,p.grid,896,64,24);
+  const night=p.back==="#1c1a3a";x.fillStyle=night?"#f6e8e2":"#2b140d";x.font='700 34px Silkscreen, monospace';x.textBaseline="alphabetic";
+  x.textAlign="left";x.fillText("COCOAFLOWERS",64,992);x.textAlign="right";x.fillText("No. "+p.number,S-64,992);
+  c.toBlob(res,"image/png")});
+const save=async p=>{const b=await toPng(p),u=URL.createObjectURL(b),a=document.createElement("a");
+  a.href=u;a.download=`cocoaflowers-${slug(p.name)}-${p.number}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+
+if(ok){
+  const pieces=Array.from({length:n},(_,i)=>E.piece(kind,id+":"+i));
+  document.title=`Your ${E.NAMES[kind]} · CocoaFlowers`;
+  document.getElementById("main").innerHTML=
+    `<h1>Your ${esc(E.NAMES[kind])}${n>1?" × "+n:""}${id.startsWith("cs_test_")?'<span class="test">Test purchase</span>':""}</h1>
+     <p class="sub">Every piece is one of a kind. Bookmark this page to download them again.</p>
+     <div class="bar">${n>1?'<button class="btn main" id="all" type="button">Download all</button>':""}<button class="btn" id="copy" type="button">Copy link to this page</button></div>
+     <div class="grid">${pieces.map((p,i)=>`<article class="card">
+       <svg viewBox="0 0 32 32" shape-rendering="crispEdges" style="background:${esc(p.back)}" aria-label="${esc(p.name)} number ${esc(p.number)}">${E.svg(p.grid)}</svg>
+       <div class="no"><span>${esc(p.name)}</span>No.${esc(p.number)}</div>
+       <dl>${p.traits.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+       <button class="btn${n===1?" main":""}" type="button" data-i="${i}">Download PNG</button></article>`).join("")}</div>`;
+  document.querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>save(pieces[+b.dataset.i])));
+  document.getElementById("all")?.addEventListener("click",async()=>{for(const p of pieces){await save(p);await new Promise(r=>setTimeout(r,400))}});
+  document.getElementById("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent="Link copied"}catch{e.target.textContent="Copy the address bar instead"}});
+  try{const k="cf-orders",l=JSON.parse(localStorage.getItem(k)||"[]");if(!l.includes(location.href)){l.push(location.href);localStorage.setItem(k,JSON.stringify(l))}}catch{}
+}
+}
+</script>
+</body>
+</html>
