@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -133,31 +133,31 @@ footer b{color:#fff}
 <header class="band" style="padding-top:clamp(20px,3vw,40px)" id="shop"><div class="wrap">
   <form class="shop" id="order" novalidate>
     <div>
-      <div class="gifts" role="radiogroup" aria-label="Product">
+      <div class="gifts" role="radiogroup" aria-label="Produkt">
         <label class="gift"><input type="radio" name="kind" id="kindChoc" value="choc" checked><span class="tick" aria-hidden="true">✓</span>
           <span class="art"><svg data-s="choc" viewBox="0 0 32 32" aria-hidden="true"></svg></span>
-          <b>Moroccan chocolate</b></label>
+          <b>Marokkansk chokolade</b></label>
         <label class="gift"><input type="radio" name="kind" id="kindFlow" value="flow"><span class="tick" aria-hidden="true">✓</span>
           <span class="art"><svg data-s="flow" viewBox="0 0 32 32" aria-hidden="true"></svg></span>
-          <b>Lemon flower</b></label>
+          <b>Citronblomst</b></label>
         <label class="gift"><input type="radio" name="kind" id="kindMix" value="mix"><span class="tick" aria-hidden="true">✓</span>
           <span class="art duo"><svg data-s="choc" viewBox="0 0 32 32" aria-hidden="true"></svg><svg data-s="flow" viewBox="0 0 32 32" aria-hidden="true"></svg></span>
-          <b>Both</b></label>
+          <b>Begge</b></label>
       </div>
-      <button type="button" class="regen" id="regen"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 1h4v1h1v2H6V2H2v1H1V2h1zM5 3h3v1H5zM0 4h3v1H0zM1 5h1v1h4V5h1v1H6v1H2V6H1z"/></svg>Regenerate</button>
+      <button type="button" class="regen" id="regen"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 1h4v1h1v2H6V2H2v1H1V2h1zM5 3h3v1H5zM0 4h3v1H0zM1 5h1v1h4V5h1v1H6v1H2V6H1z"/></svg>Generér nye</button>
     </div>
     <div class="panel">
-      <div class="sizes" id="sizes" role="group" aria-label="Amount"><div class="big" id="szBig"></div><div class="small" id="szSmall"></div></div>
+      <div class="sizes" id="sizes" role="group" aria-label="Antal"><div class="big" id="szBig"></div><div class="small" id="szSmall"></div></div>
       <div class="split" id="split" hidden>
-        <div><span>Moroccan chocolate</span><span class="ct"><button type="button" id="cMinus" aria-label="Fewer Moroccan chocolate">−</button><output id="cOut">1</output><button type="button" id="cPlus" aria-label="More Moroccan chocolate">+</button></span></div>
-        <div><span>Lemon flower</span><span class="ct"><button type="button" id="fMinus" aria-label="Fewer Lemon flower">−</button><output id="fOut">1</output><button type="button" id="fPlus" aria-label="More Lemon flower">+</button></span></div>
+        <div><span>Marokkansk chokolade</span><span class="ct"><button type="button" id="cMinus" aria-label="Færre marokkanske chokolader">−</button><output id="cOut">1</output><button type="button" id="cPlus" aria-label="Flere marokkanske chokolader">+</button></span></div>
+        <div><span>Citronblomst</span><span class="ct"><button type="button" id="fMinus" aria-label="Færre citronblomster">−</button><output id="fOut">1</output><button type="button" id="fPlus" aria-label="Flere citronblomster">+</button></span></div>
       </div>
       <div class="ship">
-        <label class="stamp"><input type="checkbox" id="stamp"><svg class="stampArt" viewBox="0 0 14 16" aria-hidden="true"></svg><span><b>Add a frimærke · 19 kr</b><small>Send it as a digital letter</small></span></label>
+        <label class="stamp"><input type="checkbox" id="stamp"><svg class="stampArt" viewBox="0 0 14 16" aria-hidden="true"></svg><span><b>Levering · 19 kr</b><small>Send det som et digitalt brev</small></span></label>
       </div>
       <div class="sum" id="sum"></div>
-      <button class="pay" type="submit" id="payBtn">Go to payment</button>
-      <div class="test" id="test"><b>Test mode</b> Card <code>4242 4242 4242 4242</code> <button type="button" id="copyCard">Copy</button></div>
+      <button class="pay" type="submit" id="payBtn">Gå til betaling</button>
+      <div class="test" id="test"><b>Testtilstand</b> Kort <code>4242 4242 4242 4242</code> <button type="button" id="copyCard">Kopiér</button></div>
     </div>
   </form>
 </div></header>
@@ -194,7 +194,7 @@ const LINKS={
 "mix-10-7-pickup":"https://buy.stripe.com/test_8x2fZgdNwaaafvu3DSefC0K","mix-10-7-delivery":"https://buy.stripe.com/test_6oU9ASfVEeqqerq2zOefC0L",
 "mix-10-8-pickup":"https://buy.stripe.com/test_14AbJ038S0zAaba8YcefC0M","mix-10-8-delivery":"https://buy.stripe.com/test_aFa3cu6l4dmmbfeb6kefC0N",
 "mix-10-9-pickup":"https://buy.stripe.com/test_6oU9AS8tcfuudnmcaoefC0O","mix-10-9-delivery":"https://buy.stripe.com/test_aFa00i24Odmmfvub6kefC0P"};
-const NAMES={choc:"Moroccan chocolate",flow:"Lemon flower"};
+const NAMES={choc:"Marokkansk chokolade",flow:"Citronblomst"};
 const SIZES=[{g:1,p:90},{g:2,p:170},{g:3,p:250},{g:5,p:400},{g:10,p:750}];
 const STAMP=19;
 const E=window.CocoaEngine;
@@ -228,11 +228,11 @@ const render=()=>{
   document.getElementById("cMinus").disabled=document.getElementById("fPlus").disabled=st.c<=1;
   document.getElementById("cPlus").disabled=document.getElementById("fMinus").disabled=f<=1;
   document.getElementById("sum").innerHTML=
-    (mix?`<span>Moroccan chocolate · ${st.c} + Lemon flower · ${f}</span>`:`<span>${NAMES[st.kind]} · ${s.g}</span>`)+`<span class="n">${kr(s.p)}</span>`+
-    (d?`<span class="save">Discount</span><span class="n save">${d} % off</span>`:"")+
-    (ship?`<span>Frimærke</span><span class="n">${kr(ship)}</span>`:"")+
-    `<span class="tot">Total</span><span class="n tot">${kr(s.p+ship)}</span>`;
-  document.getElementById("payBtn").textContent=`Pay ${kr(s.p+ship)}`;
+    (mix?`<span>Marokkansk chokolade · ${st.c} + Citronblomst · ${f}</span>`:`<span>${NAMES[st.kind]} · ${s.g}</span>`)+`<span class="n">${kr(s.p)}</span>`+
+    (d?`<span class="save">Rabat</span><span class="n save">${d} % rabat</span>`:"")+
+    (ship?`<span>Levering</span><span class="n">${kr(ship)}</span>`:"")+
+    `<span class="tot">I alt</span><span class="n tot">${kr(s.p+ship)}</span>`;
+  document.getElementById("payBtn").textContent=`Betal ${kr(s.p+ship)}`;
 };
 
 document.getElementById("order").addEventListener("submit",e=>{
@@ -244,7 +244,7 @@ document.getElementById("order").addEventListener("submit",e=>{
 
 const TEST=Object.values(LINKS)[0].includes("/test_");
 if(!TEST)document.getElementById("test").remove();
-else document.getElementById("copyCard").addEventListener("click",async e=>{try{await navigator.clipboard.writeText("4242424242424242");e.target.textContent="Copied"}catch{e.target.textContent="Copy failed, type it in"}});
+else document.getElementById("copyCard").addEventListener("click",async e=>{try{await navigator.clipboard.writeText("4242424242424242");e.target.textContent="Kopieret"}catch{e.target.textContent="Skriv det selv"}});
 render();
 }
 </script>

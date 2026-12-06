@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your CocoaFlowers</title>
+<title>Dine CocoaFlowers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -58,19 +58,19 @@ dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 <nav><a href="./">CocoaFlowers</a></nav>
 <main id="main">
   <div class="empty" id="empty">
-    <h1>Nothing to show here yet</h1>
-    <p class="sub">This page opens after checkout, with your numbered pieces ready to download. <a href="./">Go to the shop</a></p>
+    <h1>Her er ikke noget endnu</h1>
+    <p class="sub">Siden åbner efter betaling, med dine nummererede billeder klar til download. <a href="./">Gå til butikken</a></p>
   </div>
 </main>
 <dialog id="compose" aria-labelledby="cTitle">
   <form id="cform">
-    <h2 id="cTitle">Send as a letter</h2>
+    <h2 id="cTitle">Send som brev</h2>
     <p class="sub" id="cNo"></p>
-    <label for="cTo">To</label><input id="cTo" name="to" maxlength="40" autocomplete="off" placeholder="Name">
-    <label for="cFrom">From</label><input id="cFrom" name="from" maxlength="40" autocomplete="off" placeholder="Your name">
-    <label for="cM">Message</label><textarea id="cM" name="m" maxlength="200" rows="3" placeholder="A few words (optional)"></textarea>
-    <div class="row"><button class="btn main" type="submit">Stamp it and copy link</button><button class="btn" type="button" id="cClose">Close</button></div>
-    <div id="cOut" hidden><p class="sub" id="cMsg" role="status"></p><input id="cLink" readonly aria-label="Letter link"><a id="cOpen" class="btn" target="_blank" rel="noopener">Preview letter</a></div>
+    <label for="cTo">Til</label><input id="cTo" name="to" maxlength="40" autocomplete="off" placeholder="Navn">
+    <label for="cFrom">Fra</label><input id="cFrom" name="from" maxlength="40" autocomplete="off" placeholder="Dit navn">
+    <label for="cM">Besked</label><textarea id="cM" name="m" maxlength="200" rows="3" placeholder="Et par ord (valgfrit)"></textarea>
+    <div class="row"><button class="btn main" type="submit">Lav brevet og kopiér link</button><button class="btn" type="button" id="cClose">Luk</button></div>
+    <div id="cOut" hidden><p class="sub" id="cMsg" role="status"></p><input id="cLink" readonly aria-label="Link til brevet"><a id="cOpen" class="btn" target="_blank" rel="noopener">Se brevet</a></div>
   </form>
 </dialog>
 <script src="engine.js"></script>
@@ -88,37 +88,37 @@ const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 const toPng=p=>new Promise(res=>{const S=1024,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");
   x.fillStyle=p.back;x.fillRect(0,0,S,S);E.draw(x,p.grid,896,64,24);
   const night=p.back==="#1c1a3a";x.fillStyle=night?"#f6e8e2":"#2b140d";x.font='700 34px Silkscreen, monospace';x.textBaseline="alphabetic";
-  x.textAlign="left";x.fillText("COCOAFLOWERS",64,992);x.textAlign="right";x.fillText("No. "+p.number,S-64,992);
+  x.textAlign="left";x.fillText("COCOAFLOWERS",64,992);x.textAlign="right";x.fillText("Nr. "+p.number,S-64,992);
   c.toBlob(res,"image/png")});
 const save=async p=>{const b=await toPng(p),u=URL.createObjectURL(b),a=document.createElement("a");
   a.href=u;a.download=`cocoaflowers-${slug(p.name)}-${p.number}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
 
 if(ok){
   const pieces=Array.from({length:n},(_,i)=>E.piece(isMix?(i<mc?"choc":"flow"):kind,id+":"+i));
-  const title=isMix?`Moroccan chocolate × ${mc} and Lemon flower × ${mf}`:`${E.NAMES[kind]}${n>1?" × "+n:""}`;
-  document.title=`Your pieces · CocoaFlowers`;
+  const title=isMix?`Marokkansk chokolade × ${mc} og Citronblomst × ${mf}`:`${E.NAMES[kind]}${n>1?" × "+n:""}`;
+  document.title=`Dine billeder · CocoaFlowers`;
   document.getElementById("main").innerHTML=
-    `<h1>Your ${esc(title)}${id.startsWith("cs_test_")?'<span class="test">Test purchase</span>':""}</h1>
-     <p class="sub">Every piece is one of a kind. Bookmark this page to download them again.${stamp?" Your frimærke lets you send each piece as a digital letter.":""}</p>
-     <div class="bar">${n>1?'<button class="btn main" id="all" type="button">Download all</button>':""}<button class="btn" id="copy" type="button">Copy link to this page</button></div>
+    `<h1>${esc(title)}${id.startsWith("cs_test_")?'<span class="test">Testkøb</span>':""}</h1>
+     <p class="sub">Hvert billede er unikt. Gem siden som bogmærke, så du kan hente dem igen.${stamp?" Med levering kan du sende hvert billede som et digitalt brev.":""}</p>
+     <div class="bar">${n>1?'<button class="btn main" id="all" type="button">Hent alle</button>':""}<button class="btn" id="copy" type="button">Kopiér link til siden</button></div>
      <div class="grid">${pieces.map((p,i)=>`<article class="card">
-       <svg viewBox="0 0 32 32" shape-rendering="crispEdges" style="background:${esc(p.back)}" aria-label="${esc(p.name)} number ${esc(p.number)}">${E.svg(p.grid)}</svg>
-       <div class="no"><span>${esc(p.name)}</span>No.${esc(p.number)}</div>
+       <svg viewBox="0 0 32 32" shape-rendering="crispEdges" style="background:${esc(p.back)}" aria-label="${esc(p.name)} nummer ${esc(p.number)}">${E.svg(p.grid)}</svg>
+       <div class="no"><span>${esc(p.name)}</span>Nr.${esc(p.number)}</div>
        <dl>${p.traits.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-       <button class="btn${n===1&&!stamp?" main":""}" type="button" data-i="${i}">Download PNG</button>${stamp?`<button class="btn send" type="button" data-send="${i}"><svg viewBox="0 0 14 16" aria-hidden="true">${E.stampSvg("#e8467a")}</svg>Send as letter</button>`:""}</article>`).join("")}</div>`;
+       <button class="btn${n===1&&!stamp?" main":""}" type="button" data-i="${i}">Hent PNG</button>${stamp?`<button class="btn send" type="button" data-send="${i}"><svg viewBox="0 0 14 16" aria-hidden="true">${E.stampSvg("#e8467a")}</svg>Send som brev</button>`:""}</article>`).join("")}</div>`;
   const dlg=document.getElementById("compose");let cur=null;
   const letterUrl=()=>{const u=new URL("letter.html",location.href),f=new FormData(document.getElementById("cform"));
     u.searchParams.set("p",cur.kind);u.searchParams.set("s",cur.seed);
     for(const k of ["to","from","m"]){const v=String(f.get(k)||"").trim();if(v)u.searchParams.set(k,v)}return u.href};
   document.querySelectorAll("[data-send]").forEach(b=>b.addEventListener("click",()=>{cur=pieces[+b.dataset.send];
-    document.getElementById("cNo").textContent=cur.name+" No."+cur.number;document.getElementById("cOut").hidden=true;dlg.showModal();document.getElementById("cTo").focus()}));
+    document.getElementById("cNo").textContent=cur.name+" Nr."+cur.number;document.getElementById("cOut").hidden=true;dlg.showModal();document.getElementById("cTo").focus()}));
   document.getElementById("cform").addEventListener("submit",async e=>{e.preventDefault();const url=letterUrl(),o=document.getElementById("cOut");
     o.hidden=false;document.getElementById("cLink").value=url;document.getElementById("cOpen").href=url;
-    try{await navigator.clipboard.writeText(url);document.getElementById("cMsg").textContent="Link copied. Paste it in a message to send your letter."}catch{document.getElementById("cMsg").textContent="Copy the link below and send it in a message."}});
+    try{await navigator.clipboard.writeText(url);document.getElementById("cMsg").textContent="Linket er kopieret. Sæt det ind i en besked for at sende brevet."}catch{document.getElementById("cMsg").textContent="Kopiér linket herunder og send det i en besked."}});
   document.getElementById("cClose").addEventListener("click",()=>dlg.close());
   document.querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>save(pieces[+b.dataset.i])));
   document.getElementById("all")?.addEventListener("click",async()=>{for(const p of pieces){await save(p);await new Promise(r=>setTimeout(r,400))}});
-  document.getElementById("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent="Link copied"}catch{e.target.textContent="Copy the address bar instead"}});
+  document.getElementById("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent="Linket er kopieret"}catch{e.target.textContent="Kopiér adressen fra adresselinjen"}});
   try{const k="cf-orders",l=JSON.parse(localStorage.getItem(k)||"[]");if(!l.includes(location.href)){l.push(location.href);localStorage.setItem(k,JSON.stringify(l))}}catch{}
 }
 }

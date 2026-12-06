@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A letter for you</title>
+<title>Et brev til dig</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Silkscreen:wght@400;700&family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -65,7 +65,7 @@ nav{padding:12px max(5vw,16px)}nav a{font:600 20px Fraunces,Georgia,serif;color:
 <body>
 <nav><a href="./">CocoaFlowers</a></nav>
 <div class="stage"><div class="wrap" id="wrap">
-  <div class="bad" id="bad"><h1 style="font:600 32px Fraunces,Georgia,serif">This letter can't be opened</h1><p>The link looks incomplete. Ask the sender to copy it again. <a href="./">Visit CocoaFlowers</a></p></div>
+  <div class="bad" id="bad"><h1 style="font:600 32px Fraunces,Georgia,serif">Brevet kan ikke åbnes</h1><p>Linket ser ufuldstændigt ud. Bed afsenderen om at kopiere det igen. <a href="./">Besøg CocoaFlowers</a></p></div>
 </div></div>
 <script src="engine.js"></script>
 <script>
@@ -81,7 +81,7 @@ if(ok){
   const w=document.getElementById("wrap");
   w.innerHTML=`<div class="pocket"><div class="letter" id="letter">
       <svg viewBox="0 0 32 32" shape-rendering="crispEdges" style="background:${p.back}" aria-label="${p.name}">${art}</svg>
-      <div class="no"><span></span>No.${p.number}</div>
+      <div class="no"><span></span>Nr.${p.number}</div>
       <p class="msg"></p><p class="from"></p>
     </div></div>
     <div class="env" id="env">
@@ -89,23 +89,23 @@ if(ok){
       <div class="seal"><svg viewBox="0 0 14 16" aria-hidden="true">${E.stampSvg("#e8467a")}</svg></div>
       <div class="stamp"><div class="in"><svg viewBox="0 0 32 32" shape-rendering="crispEdges" style="background:${p.back}" aria-hidden="true">${art}</svg><b>19 KR</b></div></div>
       <div class="post">COCOA<br>FLOWERS<br>${stampDate}</div>
-      <div class="addr"><small>To</small><div class="to"></div></div>
+      <div class="addr"><small>Til</small><div class="to"></div></div>
     </div>
-    <div class="acts" id="acts"><button class="btn" id="openBtn" type="button">Open the letter</button></div>`;
+    <div class="acts" id="acts"><button class="btn" id="openBtn" type="button">Åbn brevet</button></div>`;
   w.querySelector(".no span").textContent=p.name;
-  w.querySelector(".to").textContent=to||"You";
+  w.querySelector(".to").textContent=to||"Dig";
   w.querySelector(".msg").textContent=msg;
   w.querySelector(".from").textContent=from?"— "+from:"";
   if(!msg)w.querySelector(".msg").remove();if(!from)w.querySelector(".from").remove();
-  document.title=to?`A letter for ${to}`:"A letter for you";
+  document.title=to?`Et brev til ${to}`:"Et brev til dig";
   const save=()=>{const S=1024,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");
     x.fillStyle=p.back;x.fillRect(0,0,S,S);E.draw(x,p.grid,896,64,24);x.fillStyle=p.back==="#1c1a3a"?"#f6e8e2":"#2b140d";
-    x.font="700 34px Silkscreen, monospace";x.textAlign="left";x.fillText("COCOAFLOWERS",64,992);x.textAlign="right";x.fillText("No. "+p.number,S-64,992);
+    x.font="700 34px Silkscreen, monospace";x.textAlign="left";x.fillText("COCOAFLOWERS",64,992);x.textAlign="right";x.fillText("Nr. "+p.number,S-64,992);
     c.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=`cocoaflowers-${p.name.toLowerCase().replace(/\s+/g,"-")}-${p.number}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)})};
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.getElementById("openBtn").addEventListener("click",()=>{
     w.classList.add("open");
-    setTimeout(()=>{w.classList.add("done");document.getElementById("acts").innerHTML='<button class="btn" id="dl" type="button">Download the picture</button><a class="btn ghost" href="./" style="display:flex;align-items:center;text-decoration:none">Visit CocoaFlowers</a>';
+    setTimeout(()=>{w.classList.add("done");document.getElementById("acts").innerHTML='<button class="btn" id="dl" type="button">Hent billedet</button><a class="btn ghost" href="./" style="display:flex;align-items:center;text-decoration:none">Besøg CocoaFlowers</a>';
       document.getElementById("dl").addEventListener("click",save)},reduce?0:1700)});
 }
 }

@@ -118,7 +118,16 @@ function lemonFlower(r,fixed){
 }
 
 /* ---------- public API ---------- */
-const NAMES={choc:"Moroccan chocolate",flow:"Lemon flower"};
+const NAMES={choc:"Marokkansk chokolade",flow:"Citronblomst"};
+/* Danish display names for traits (internal names stay English) */
+const DA={Rose:"Rosa",Lemonade:"Limonade",Blush:"Lyserød",Mint:"Mint",Lilac:"Syren",Sky:"Himmel",Peach:"Fersken",Night:"Nat",
+  Dark:"Mørk",Milk:"Mælk",White:"Hvid",Ruby:"Ruby","Gold-dusted":"Guldstøv","Majorelle blue":"Majorelleblå","Fez red":"Fez-rød","Mint tile":"Mintflise",
+  Saffron:"Safran",Midnight:"Midnat",Gold:"Guld",Silver:"Sølv","Rose gold":"Rosaguld","Zellige star":"Zellige-stjerne",Rosette:"Roset",Diamond:"Diamant",
+  Crescent:"Halvmåne",Mosaic:"Mosaik",Golden:"Gylden",Lemon:"Citron",Lime:"Lime","Meyer lemon":"Meyer-citron","Golden lemon":"Gylden citron",
+  Bitten:"Bidt",Whole:"Hel",Sparkling:"Funklende",Plain:"Mat",Bee:"Bi",None:"Ingen",
+  Background:"Baggrund",Chocolate:"Chokolade",Wrapper:"Indpakning",Foil:"Folie",Pattern:"Mønster",Bite:"Bid",Shine:"Glans",
+  Petals:"Kronblade",Fruit:"Frugt",Blossoms:"Blomster","Fruits on branch":"Frugter på grenen",Leaves:"Blade",Visitor:"Gæst"};
+const da=t=>t.map(([k,v])=>[DA[k]||k,DA[v]||v]);
 const CLASSIC={
   choc:{back:BACK_CHOC,choc:CHOCS[0],wrap:WRAPS[0],foil:FOILS[0],pattern:PATTERNS[0],bitten:false,shiny:false},
   flow:{back:BACK_FLOW,petal:PETALS[0],fruit:FRUITS[0],blooms:2,fruits:1,leaves:2,bee:false}};
@@ -126,7 +135,7 @@ const CLASSIC={
 function piece(kind,seed){
   const r=rng(kind+"|"+seed),art=kind==="choc"?chocolate(r):lemonFlower(r);
   const number=String((hash("no|"+kind+"|"+seed)^hash(seed+"|no"))>>>0).padStart(10,"0").slice(-7);
-  return{kind,name:NAMES[kind],number,seed,...art};
+  return{kind,name:NAMES[kind],number,seed,...art,traits:da(art.traits)};
 }
 function classic(kind){const r=rng("classic");return kind==="choc"?chocolate(r,CLASSIC.choc):lemonFlower(r,CLASSIC.flow)}
 function svg(G){return G.map((row,y)=>{let o="",x=0;while(x<N){const c=row[x];let e=x;while(e+1<N&&row[e+1]===c)e++;
