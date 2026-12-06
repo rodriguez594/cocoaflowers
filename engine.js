@@ -26,8 +26,10 @@ const sparkle=(G,r,n,col)=>{for(let i=0;i<n;i++){const x=2+Math.floor(r()*28),y=
   if(!G[y][x]&&!G[y][x-1]&&!G[y][x+1]&&!G[y-1]?.[x]&&!G[y+1]?.[x]){G[y][x]=col;put(G,x-1,y,col+"99");put(G,x+1,y,col+"99");put(G,x,y-1,col+"99");put(G,x,y+1,col+"99")}}};
 
 /* ---------- trait tables (w = how common) ---------- */
+/* each product has its own standard background, plus rarer ones */
+const BACK_CHOC={name:"Rose",w:34,c:"#f6cbd6"},BACK_FLOW={name:"Lemonade",w:34,c:"#fff6cc"};
 const BACKS=[
-  {name:"Blush",w:22,c:"#ffe3ea"},{name:"Mint",w:18,c:"#dcf5e8"},{name:"Lemonade",w:18,c:"#fff4c2"},
+  {name:"Blush",w:14,c:"#fbe0e6"},{name:"Mint",w:18,c:"#dcf5e8"},
   {name:"Lilac",w:14,c:"#ece3ff"},{name:"Sky",w:14,c:"#ddeeff"},{name:"Peach",w:10,c:"#ffe4d2"},
   {name:"Night",w:4,c:"#1c1a3a",night:true}];
 const CHOCS=[
@@ -62,7 +64,7 @@ const FRUITS=[
 
 /* ---------- chocolate ---------- */
 function chocolate(r,fixed){
-  const T=fixed||{back:pick(r,BACKS),choc:pick(r,CHOCS),wrap:pick(r,WRAPS),foil:pick(r,FOILS),pattern:pick(r,PATTERNS),
+  const T=fixed||{back:pick(r,[BACK_CHOC,...BACKS]),choc:pick(r,CHOCS),wrap:pick(r,WRAPS),foil:pick(r,FOILS),pattern:pick(r,PATTERNS),
     bitten:r()<.12,shiny:r()<.12};
   const ink=fixed?["#ffffff","#2fb7c4"]:(()=>{const a=INKS[Math.floor(r()*INKS.length)];let b;do b=INKS[Math.floor(r()*INKS.length)];while(b===a);return[a,b]})();
   const G=grid(),sq=T.choc.c,f=T.foil.c,w=T.wrap.c;
@@ -89,7 +91,7 @@ function chocolate(r,fixed){
 
 /* ---------- lemon flower ---------- */
 function lemonFlower(r,fixed){
-  const T=fixed||{back:pick(r,BACKS),petal:pick(r,PETALS),fruit:pick(r,FRUITS),
+  const T=fixed||{back:pick(r,[BACK_FLOW,...BACKS]),petal:pick(r,PETALS),fruit:pick(r,FRUITS),
     blooms:pick(r,[{n:1,w:25},{n:2,w:50},{n:3,w:25}]).n,fruits:r()<.22?2:1,leaves:pick(r,[{n:1,w:20},{n:2,w:55},{n:3,w:25}]).n,bee:r()<.08};
   const j=fixed?()=>0:a=>jit(r,a),G=grid();
   const bx=j(1.5);
@@ -118,8 +120,8 @@ function lemonFlower(r,fixed){
 /* ---------- public API ---------- */
 const NAMES={choc:"Moroccan chocolate",flow:"Lemon flower"};
 const CLASSIC={
-  choc:{back:BACKS[0],choc:CHOCS[0],wrap:WRAPS[0],foil:FOILS[0],pattern:PATTERNS[0],bitten:false,shiny:false},
-  flow:{back:BACKS[0],petal:PETALS[0],fruit:FRUITS[0],blooms:2,fruits:1,leaves:2,bee:false}};
+  choc:{back:BACK_CHOC,choc:CHOCS[0],wrap:WRAPS[0],foil:FOILS[0],pattern:PATTERNS[0],bitten:false,shiny:false},
+  flow:{back:BACK_FLOW,petal:PETALS[0],fruit:FRUITS[0],blooms:2,fruits:1,leaves:2,bee:false}};
 /* one piece: kind "choc"|"flow", seed any string (e.g. checkout session id + index) */
 function piece(kind,seed){
   const r=rng(kind+"|"+seed),art=kind==="choc"?chocolate(r):lemonFlower(r);
@@ -131,5 +133,13 @@ function svg(G){return G.map((row,y)=>{let o="",x=0;while(x<N){const c=row[x];le
   if(c)o+=`<rect x="${x}" y="${y}" width="${e-x+1}" height="1.04" fill="${c}"/>`;x=e+1}return o}).join("")}
 function draw(ctx,G,size,ox,oy){const s=size/N;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(G[y][x]){ctx.fillStyle=G[y][x];
   ctx.fillRect(Math.floor(ox+x*s),Math.floor(oy+y*s),Math.ceil(s),Math.ceil(s))}}
-window.CocoaEngine={piece,classic,svg,draw,N,NAMES};
+/* a small perforated stamp icon, 14x16 */
+function stampSvg(col){let o="";
+  for(let y=0;y<16;y++)for(let x=0;x<14;x++){let c=null;const edge=x===0||x===13||y===0||y===15;
+    if(edge)c=(x+y)%2===0?"#ffffff":null;else if(x===1||x===12||y===1||y===14)c="#ffffff";else c=col;
+    if(c)o+=`<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${c}"/>`}
+  [[6,5],[7,5],[5,6],[8,6],[5,7],[8,7],[6,8],[7,8]].forEach(([x,y])=>o+=`<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="#ffffff"/>`);
+  o+=`<rect x="6" y="6" width="2" height="2" fill="#ffd93b"/><rect x="6.5" y="9" width="1" height="3" fill="#ffffff"/><rect x="4" y="11" width="6" height="1" fill="#ffffff" opacity=".6"/>`;
+  return o}
+window.CocoaEngine={piece,classic,svg,draw,stampSvg,N,NAMES};
 })();

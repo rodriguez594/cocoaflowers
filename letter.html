@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A letter for you</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Silkscreen:wght@400;700&family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed and personal: a letter waiting on the table
+   IDEA a real envelope: paper, a flap, a perforated stamp with the piece on it, a postmark
+   PICTURE the envelope centred and large; it opens and the letter slides out with the artwork
+   COLOUR cocoa table, warm paper envelope, rose stamp edge, the piece's own colours inside
+   TYPE Caveat handwriting for names and message, Silkscreen for the number, Fraunces for the title
+   LAYOUT one centred object on one screen, same on phone and laptop */
+:root{--table:#3b1c12;--paper:#fff6ea;--paper2:#f3e3cf;--ink:#2b140d;--rose:#e8467a;--lemon:#ffd93b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,#55291a,var(--table) 70%);color:#f6e8e2;font:16px/1.5 "Work Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+nav{padding:12px max(5vw,16px)}nav a{font:600 20px Fraunces,Georgia,serif;color:inherit;text-decoration:none;opacity:.85}
+.stage{flex:1;display:grid;place-items:center;padding:24px 16px 48px;perspective:1400px}
+.wrap{position:relative;width:min(560px,92vw);display:flex;flex-direction:column;align-items:center}
+.env{position:relative;width:100%;aspect-ratio:1.55;background:var(--paper);border-radius:6px;box-shadow:0 30px 60px #0008,0 2px 0 #fff inset;transform-style:preserve-3d;z-index:2}
+.env::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(155deg,transparent 49.6%,var(--paper2) 50%,transparent 50.4%),linear-gradient(25deg,transparent 49.6%,var(--paper2) 50%,transparent 50.4%);opacity:.9}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(#f8ebd8,var(--paper2));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s cubic-bezier(.5,0,.3,1);z-index:3;filter:drop-shadow(0 2px 2px #0002)}
+.seal{position:absolute;left:50%;top:52%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--rose);box-shadow:0 2px 0 #b52d5a,inset 0 2px 0 #ff8fb1;display:grid;place-items:center;z-index:4;transition:opacity .3s}
+.seal svg{width:26px;height:26px;image-rendering:pixelated}
+.stamp{position:absolute;top:7%;right:5%;width:21%;aspect-ratio:.82;background:#fff;padding:6%;z-index:4;
+  -webkit-mask:radial-gradient(circle at 50% 50%,#000 64%,transparent 66%) 0 0/9px 9px round,linear-gradient(#000,#000) 4px 4px/calc(100% - 8px) calc(100% - 8px) no-repeat;
+  mask:radial-gradient(circle at 50% 50%,#000 64%,transparent 66%) 0 0/9px 9px round,linear-gradient(#000,#000) 4px 4px/calc(100% - 8px) calc(100% - 8px) no-repeat;
+  filter:drop-shadow(0 1px 1px #0003)}
+.stamp .in{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.stamp svg{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block}
+.stamp b{font:700 clamp(8px,1.6vw,11px) Silkscreen,monospace;color:var(--rose);line-height:1}
+.post{position:absolute;top:10%;right:19%;width:20%;aspect-ratio:1;border:2px solid #2b140d55;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 clamp(7px,1.3vw,10px)/1.2 Silkscreen,monospace;color:#2b140d77;transform:rotate(-14deg);z-index:5}
+.post::after{content:"";position:absolute;left:-60%;right:-70%;top:50%;height:12px;margin-top:-6px;background:repeating-linear-gradient(#2b140d44 0 2px,transparent 2px 5px)}
+.addr{position:absolute;left:12%;bottom:16%;right:32%;z-index:4;color:var(--ink)}
+.addr small{font:600 14px "Work Sans",sans-serif;color:#7a5a50}
+.addr div{font:600 clamp(26px,5.4vw,40px)/1.05 Caveat,cursive;border-bottom:2px solid #2b140d33;padding-bottom:4px;overflow-wrap:anywhere}
+.pocket{position:absolute;left:0;right:0;top:0;aspect-ratio:1.55;clip-path:inset(-400% -20% 4% -20%);z-index:1}
+.letter{position:absolute;left:5%;right:5%;top:6%;background:#fff;color:var(--ink);border-radius:6px;padding:18px;box-shadow:0 10px 30px #0005;z-index:1;transition:transform .9s cubic-bezier(.3,.7,.2,1) .5s;display:flex;flex-direction:column;gap:10px}
+.letter svg{width:100%;aspect-ratio:1;border-radius:4px;image-rendering:pixelated;display:block}
+.letter .no{font:700 20px Silkscreen,monospace;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.letter .no span{font:600 17px Fraunces,Georgia,serif}
+.letter p{margin:0;font:600 26px/1.2 Caveat,cursive;white-space:pre-wrap;overflow-wrap:anywhere}
+.letter .from{text-align:right}
+.btn{font:600 16px "Work Sans",sans-serif;min-height:50px;padding:0 24px;border-radius:14px;border:0;cursor:pointer;background:var(--lemon);color:var(--ink);margin-top:28px;z-index:6}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.ghost{background:transparent;color:#f6e8e2;border:2px solid #f6e8e266}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .seal{opacity:0}
+.open .letter{transform:translateY(calc(-100% + 40px));z-index:1}
+.open .env{z-index:0}
+.done .pocket{position:static;clip-path:none;aspect-ratio:auto}
+.done .letter{position:relative;left:auto;right:auto;top:auto;width:min(420px,92vw);transform:none;transition:none;z-index:3}
+.done .env{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.acts .btn{margin-top:20px}
+.bad{text-align:center;max-width:420px}
+.bad a{color:var(--lemon)}
+@media(prefers-reduced-motion:reduce){.flap,.letter{transition:none}}
+</style>
+</head>
+<body>
+<nav><a href="./">CocoaFlowers</a></nav>
+<div class="stage"><div class="wrap" id="wrap">
+  <div class="bad" id="bad"><h1 style="font:600 32px Fraunces,Georgia,serif">This letter can't be opened</h1><p>The link looks incomplete. Ask the sender to copy it again. <a href="./">Visit CocoaFlowers</a></p></div>
+</div></div>
+<script src="engine.js"></script>
+<script>
+{
+const E=window.CocoaEngine,q=new URLSearchParams(location.search);
+const kind=q.get("p"),seed=q.get("s")||"";
+const clip=(v,n)=>(v||"").trim().slice(0,n);
+const to=clip(q.get("to"),40),from=clip(q.get("from"),40),msg=clip(q.get("m"),200);
+const ok=E.NAMES[kind]&&/^cs_(test|live)_[A-Za-z0-9]{10,}:\d{1,2}$/.test(seed);
+if(ok){
+  const p=E.piece(kind,seed),art=E.svg(p.grid);
+  const today=new Date(),stampDate=`${String(today.getDate()).padStart(2,"0")}.${String(today.getMonth()+1).padStart(2,"0")}.${String(today.getFullYear()).slice(2)}`;
+  const w=document.getElementById("wrap");
+  w.innerHTML=`<div class="pocket"><div class="letter" id="letter">
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges" style="background:${p.back}" aria-label="${p.name}">${art}</svg>
+      <div class="no"><span></span>No.${p.number}</div>
+      <p class="msg"></p><p class="from"></p>
+    </div></div>
+    <div class="env" id="env">
+      <div class="flap"></div>
+      <div class="seal"><svg viewBox="0 0 14 16" aria-hidden="true">${E.stampSvg("#e8467a")}</svg></div>
+      <div class="stamp"><div class="in"><svg viewBox="0 0 32 32" shape-rendering="crispEdges" style="background:${p.back}" aria-hidden="true">${art}</svg><b>19 KR</b></div></div>
+      <div class="post">COCOA<br>FLOWERS<br>${stampDate}</div>
+      <div class="addr"><small>To</small><div class="to"></div></div>
+    </div>
+    <div class="acts" id="acts"><button class="btn" id="openBtn" type="button">Open the letter</button></div>`;
+  w.querySelector(".no span").textContent=p.name;
+  w.querySelector(".to").textContent=to||"You";
+  w.querySelector(".msg").textContent=msg;
+  w.querySelector(".from").textContent=from?"— "+from:"";
+  if(!msg)w.querySelector(".msg").remove();if(!from)w.querySelector(".from").remove();
+  document.title=to?`A letter for ${to}`:"A letter for you";
+  const save=()=>{const S=1024,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");
+    x.fillStyle=p.back;x.fillRect(0,0,S,S);E.draw(x,p.grid,896,64,24);x.fillStyle=p.back==="#1c1a3a"?"#f6e8e2":"#2b140d";
+    x.font="700 34px Silkscreen, monospace";x.textAlign="left";x.fillText("COCOAFLOWERS",64,992);x.textAlign="right";x.fillText("No. "+p.number,S-64,992);
+    c.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=`cocoaflowers-${p.name.toLowerCase().replace(/\s+/g,"-")}-${p.number}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)})};
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("openBtn").addEventListener("click",()=>{
+    w.classList.add("open");
+    setTimeout(()=>{w.classList.add("done");document.getElementById("acts").innerHTML='<button class="btn" id="dl" type="button">Download the picture</button><a class="btn ghost" href="./" style="display:flex;align-items:center;text-decoration:none">Visit CocoaFlowers</a>';
+      document.getElementById("dl").addEventListener("click",save)},reduce?0:1700)});
+}
+}
+</script>
+</body>
+</html>

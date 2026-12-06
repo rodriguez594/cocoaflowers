@@ -35,12 +35,29 @@ nav a.l:hover{opacity:1;text-decoration:underline}
 .shop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
 .step{font-weight:600;margin:0 0 10px;display:flex;gap:10px;align-items:center}
 .step i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;flex:none}
-.gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gift .art.duo{display:flex;align-items:stretch;gap:0}
+.gift .art.duo svg{width:50%;height:100%;padding:4%;aspect-ratio:auto}
+.regen{font:600 15px "Work Sans",sans-serif;margin-top:12px;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.regen:hover{border-color:var(--rose)}
+.regen:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.regen svg{width:18px;height:18px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.split[hidden]{display:none}
+.split div{display:flex;align-items:center;justify-content:space-between;gap:6px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg)}
+.split span{font-size:14px;line-height:1.2}
+.split .ct{display:flex;align-items:center;gap:6px}
+.split output{font:700 22px Silkscreen,ui-monospace,monospace;min-width:1.6em;text-align:center}
+.split button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:inherit;font:700 20px "Work Sans",sans-serif;cursor:pointer}
+.split button:hover:not(:disabled){border-color:var(--rose)}
+.split button:disabled{opacity:.35;cursor:default}
+.size:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:600px){.gifts{gap:8px}.gift .tick{width:24px;height:24px;top:8px;right:8px;font-size:13px}.split{grid-template-columns:minmax(0,1fr)}}
 .gift{position:relative;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:18px;background:var(--card);padding:16px;cursor:pointer;transition:border-color .15s,transform .15s}
 .gift:hover{border-color:var(--rose)}
 .gift input{position:absolute;opacity:0;pointer-events:none}
-.gift .art{aspect-ratio:1;border-radius:12px;background:var(--rose2);transition:background .6s;display:grid;place-items:center;margin-bottom:12px}
-.gift .art svg{width:72%;height:72%;image-rendering:pixelated}
+.gift .art{aspect-ratio:1;border-radius:12px;background:var(--card);overflow:hidden;display:grid;place-items:center;margin-bottom:12px}
+.gift .art svg{width:100%;height:100%;padding:14%;image-rendering:pixelated}
 .gift b{font:600 21px/1.15 Fraunces,Georgia,serif}
 .gift span{color:var(--soft);font-size:14px}
 .gift .tick{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;color:#fff;font-size:16px}
@@ -70,7 +87,8 @@ nav a.l:hover{opacity:1;text-decoration:underline}
 .size small.off{color:var(--rose);font-weight:600}
 .size[aria-pressed=true] small.off{color:#fff}
 button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
-.ship{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.ship{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:22px}
+.stampArt{width:34px;height:40px;flex:none;image-rendering:pixelated}
 .ship label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:54px;cursor:pointer;background:var(--bg)}
 .ship input{width:20px;height:20px;accent-color:var(--rose);margin:0}
 .ship label:has(input:checked){border-color:var(--rose)}
@@ -122,13 +140,20 @@ footer b{color:#fff}
         <label class="gift"><input type="radio" name="kind" id="kindFlow" value="flow"><span class="tick" aria-hidden="true">✓</span>
           <span class="art"><svg data-s="flow" viewBox="0 0 32 32" aria-hidden="true"></svg></span>
           <b>Lemon flower</b></label>
+        <label class="gift"><input type="radio" name="kind" id="kindMix" value="mix"><span class="tick" aria-hidden="true">✓</span>
+          <span class="art duo"><svg data-s="choc" viewBox="0 0 32 32" aria-hidden="true"></svg><svg data-s="flow" viewBox="0 0 32 32" aria-hidden="true"></svg></span>
+          <b>Both</b></label>
       </div>
+      <button type="button" class="regen" id="regen"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 1h4v1h1v2H6V2H2v1H1V2h1zM5 3h3v1H5zM0 4h3v1H0zM1 5h1v1h4V5h1v1H6v1H2V6H1z"/></svg>Regenerate</button>
     </div>
     <div class="panel">
       <div class="sizes" id="sizes" role="group" aria-label="Amount"><div class="big" id="szBig"></div><div class="small" id="szSmall"></div></div>
+      <div class="split" id="split" hidden>
+        <div><span>Moroccan chocolate</span><span class="ct"><button type="button" id="cMinus" aria-label="Fewer Moroccan chocolate">−</button><output id="cOut">1</output><button type="button" id="cPlus" aria-label="More Moroccan chocolate">+</button></span></div>
+        <div><span>Lemon flower</span><span class="ct"><button type="button" id="fMinus" aria-label="Fewer Lemon flower">−</button><output id="fOut">1</output><button type="button" id="fPlus" aria-label="More Lemon flower">+</button></span></div>
+      </div>
       <div class="ship">
-        <label><input type="radio" name="ship" id="shipPick" value="pickup" checked><span><b>Pickup</b><small>Free</small></span></label>
-        <label><input type="radio" name="ship" id="shipDel" value="delivery"><span><b>Delivery</b><small>19 kr</small></span></label>
+        <label class="stamp"><input type="checkbox" id="stamp"><svg class="stampArt" viewBox="0 0 14 16" aria-hidden="true"></svg><span><b>Add a frimærke · 19 kr</b><small>Send it as a digital letter</small></span></label>
       </div>
       <div class="sum" id="sum"></div>
       <button class="pay" type="submit" id="payBtn">Go to payment</button>
@@ -141,7 +166,7 @@ footer b{color:#fff}
 <script src="engine.js"></script>
 <script>
 {
-/* Stripe Payment Links (TEST mode). Key: kind-grams-fulfilment */
+/* Stripe Payment Links (TEST mode). Key: kind-amount-option; "-pickup" = no stamp, "-delivery" = with frimærke (19 kr) */
 const LINKS={
 "choc-1-pickup":"https://buy.stripe.com/test_4gMfZg5h0ciibfe5M0efC00","choc-1-delivery":"https://buy.stripe.com/test_dRm00i5h04PQfvu0rGefC01",
 "choc-2-pickup":"https://buy.stripe.com/test_bJe3cubFo6XYgzy7U8efC02","choc-2-delivery":"https://buy.stripe.com/test_dRmbJ038Sfuuaba8YcefC03",
@@ -152,20 +177,34 @@ const LINKS={
 "flow-2-pickup":"https://buy.stripe.com/test_dRm8wOfVEgyyerq6Q4efC0c","flow-2-delivery":"https://buy.stripe.com/test_7sYcN4dNw6XY5UU8YcefC0d",
 "flow-3-pickup":"https://buy.stripe.com/test_6oU7sKaBk6XYdnm1vKefC0e","flow-3-delivery":"https://buy.stripe.com/test_7sYeVc24Ogyy3MM2zOefC0f",
 "flow-5-pickup":"https://buy.stripe.com/test_28EeVc7p82HIcji1vKefC0g","flow-5-delivery":"https://buy.stripe.com/test_dRm6oG10K5TUcji7U8efC0h",
-"flow-10-pickup":"https://buy.stripe.com/test_dRmaEW7p8dmmbfeb6kefC0i","flow-10-delivery":"https://buy.stripe.com/test_dRmdR8gZIbee4QQgqEefC0j"};
+"flow-10-pickup":"https://buy.stripe.com/test_dRmaEW7p8dmmbfeb6kefC0i","flow-10-delivery":"https://buy.stripe.com/test_dRmdR8gZIbee4QQgqEefC0j",
+"mix-2-1-pickup":"https://buy.stripe.com/test_6oU9AS10Kgyy2IIdesefC0k","mix-2-1-delivery":"https://buy.stripe.com/test_14A6oG6l4cii976a2gefC0l",
+"mix-3-1-pickup":"https://buy.stripe.com/test_dRmaEWdNweqq2IIgqEefC0m","mix-3-1-delivery":"https://buy.stripe.com/test_6oUfZg38S4PQcji4HWefC0n",
+"mix-3-2-pickup":"https://buy.stripe.com/test_8x29AS9xg9661EEb6kefC0o","mix-3-2-delivery":"https://buy.stripe.com/test_9B6eVc38Seqq4QQb6kefC0p",
+"mix-5-1-pickup":"https://buy.stripe.com/test_eVq5kC8tcdmmcjidesefC0q","mix-5-1-delivery":"https://buy.stripe.com/test_5kQfZg10Kbeecji8YcefC0r",
+"mix-5-2-pickup":"https://buy.stripe.com/test_00w4gybFoeqq3MM3DSefC0s","mix-5-2-delivery":"https://buy.stripe.com/test_cNi8wOgZI1DE9762zOefC0t",
+"mix-5-3-pickup":"https://buy.stripe.com/test_00w14maBk4PQcjia2gefC0u","mix-5-3-delivery":"https://buy.stripe.com/test_9B6eVceRA2HI6YY6Q4efC0v",
+"mix-5-4-pickup":"https://buy.stripe.com/test_14AaEWdNw3LM4QQ6Q4efC0w","mix-5-4-delivery":"https://buy.stripe.com/test_aFa00idNw966832a2gefC0x",
+"mix-10-1-pickup":"https://buy.stripe.com/test_cNiaEWdNw1DE2IIgqEefC0y","mix-10-1-delivery":"https://buy.stripe.com/test_28E5kC7p82HI3MM1vKefC0z",
+"mix-10-2-pickup":"https://buy.stripe.com/test_3cI14m38S4PQ3MMb6kefC0A","mix-10-2-delivery":"https://buy.stripe.com/test_bJefZg10Kgyyaba1vKefC0B",
+"mix-10-3-pickup":"https://buy.stripe.com/test_9B64gygZIgyy6YYb6kefC0C","mix-10-3-delivery":"https://buy.stripe.com/test_cNi9ASgZI1DE4QQa2gefC0D",
+"mix-10-4-pickup":"https://buy.stripe.com/test_4gM28qfVEeqq6YYdesefC0E","mix-10-4-delivery":"https://buy.stripe.com/test_14A6oGaBkaaa6YY6Q4efC0F",
+"mix-10-5-pickup":"https://buy.stripe.com/test_9B6fZg38Sdmm5UUb6kefC0G","mix-10-5-delivery":"https://buy.stripe.com/test_3cI6oGdNw9669760rGefC0H",
+"mix-10-6-pickup":"https://buy.stripe.com/test_14AaEW10Keqq3MM0rGefC0I","mix-10-6-delivery":"https://buy.stripe.com/test_7sYdR8bFodmmaba5M0efC0J",
+"mix-10-7-pickup":"https://buy.stripe.com/test_8x2fZgdNwaaafvu3DSefC0K","mix-10-7-delivery":"https://buy.stripe.com/test_6oU9ASfVEeqqerq2zOefC0L",
+"mix-10-8-pickup":"https://buy.stripe.com/test_14AbJ038S0zAaba8YcefC0M","mix-10-8-delivery":"https://buy.stripe.com/test_aFa3cu6l4dmmbfeb6kefC0N",
+"mix-10-9-pickup":"https://buy.stripe.com/test_6oU9AS8tcfuudnmcaoefC0O","mix-10-9-delivery":"https://buy.stripe.com/test_aFa00i24Odmmfvub6kefC0P"};
 const NAMES={choc:"Moroccan chocolate",flow:"Lemon flower"};
 const SIZES=[{g:1,p:90},{g:2,p:170},{g:3,p:250},{g:5,p:400},{g:10,p:750}];
-const DELIVERY=19;
+const STAMP=19;
 const E=window.CocoaEngine;
 const arts=[...document.querySelectorAll("svg[data-s]")];
-arts.forEach(s=>{s.setAttribute("shape-rendering","crispEdges");s.innerHTML=E.svg(E.classic(s.dataset.s).grid)});
-/* every piece is unique: the cards cycle through freshly generated examples */
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){let t=0;
-  const spin=()=>{t++;arts.forEach((s,i)=>{const p=E.piece(s.dataset.s,"demo"+t+"-"+i+Math.random());s.innerHTML=E.svg(p.grid);s.parentElement.style.background=p.back})};
-  setInterval(spin,2600)}
+const showClassic=()=>arts.forEach(s=>{const c=E.classic(s.dataset.s);s.setAttribute("shape-rendering","crispEdges");s.innerHTML=E.svg(c.grid);s.style.background=c.back});showClassic();
+/* every piece is unique: Regenerate shows other pieces the engine can make */
+document.getElementById("regen").addEventListener("click",()=>{arts.forEach((s,i)=>{const p=E.piece(s.dataset.s,"demo"+Date.now()+"-"+i+Math.random());s.innerHTML=E.svg(p.grid);s.style.background=p.back})});
 const pct=s=>Math.round((1-s.p/(s.g*90))*100);
 const kr=v=>v.toLocaleString("da-DK",{maximumFractionDigits:2})+" kr";
-const st={kind:"choc",g:1,ship:"pickup"};
+const st={kind:"choc",g:1,ship:"pickup",c:1};
 
 
 const sizesEl=document.getElementById("sizes");
@@ -173,23 +212,33 @@ const btn=s=>`<button type="button" class="size" data-g="${s.g}" aria-pressed="f
 document.getElementById("szBig").innerHTML=SIZES.filter(s=>s.g<=3).map(btn).join("");
 document.getElementById("szSmall").innerHTML=SIZES.filter(s=>s.g>3).map(btn).join("");
 sizesEl.addEventListener("click",e=>{const b=e.target.closest(".size");if(b){st.g=+b.dataset.g;render()}});
-document.querySelectorAll("input[name=kind]").forEach(r=>r.addEventListener("change",()=>{st.kind=r.value;render()}));
-document.querySelectorAll("input[name=ship]").forEach(r=>r.addEventListener("change",()=>{st.ship=r.value;render()}));
+document.querySelectorAll("input[name=kind]").forEach(r=>r.addEventListener("change",()=>{st.kind=r.value;if(st.kind==="mix"&&st.g<2)st.g=3;render()}));
+const step=(d)=>{st.c=Math.min(st.g-1,Math.max(1,st.c+d));render()};
+document.getElementById("cMinus").addEventListener("click",()=>step(-1));document.getElementById("cPlus").addEventListener("click",()=>step(1));
+document.getElementById("fMinus").addEventListener("click",()=>step(1));document.getElementById("fPlus").addEventListener("click",()=>step(-1));
+document.getElementById("stamp").addEventListener("change",e=>{st.ship=e.target.checked?"delivery":"pickup";render()});
+document.querySelector(".stampArt").innerHTML=E.stampSvg("#e8467a");
 
 const render=()=>{
-  const s=SIZES.find(x=>x.g===st.g),ship=st.ship==="delivery"?DELIVERY:0,d=pct(s);
-  sizesEl.querySelectorAll(".size").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.g===st.g));
+  const mix=st.kind==="mix";if(mix){if(st.g<2)st.g=2;st.c=Math.min(st.g-1,Math.max(1,st.c))}
+  const s=SIZES.find(x=>x.g===st.g),ship=st.ship==="delivery"?STAMP:0,d=pct(s),f=st.g-st.c;
+  sizesEl.querySelectorAll(".size").forEach(b=>{b.setAttribute("aria-pressed",+b.dataset.g===st.g);b.disabled=mix&&+b.dataset.g===1});
+  document.getElementById("split").hidden=!mix;
+  document.getElementById("cOut").value=st.c;document.getElementById("fOut").value=f;
+  document.getElementById("cMinus").disabled=document.getElementById("fPlus").disabled=st.c<=1;
+  document.getElementById("cPlus").disabled=document.getElementById("fMinus").disabled=f<=1;
   document.getElementById("sum").innerHTML=
-    `<span>${NAMES[st.kind]} · ${s.g}</span><span class="n">${kr(s.p)}</span>`+
+    (mix?`<span>Moroccan chocolate · ${st.c} + Lemon flower · ${f}</span>`:`<span>${NAMES[st.kind]} · ${s.g}</span>`)+`<span class="n">${kr(s.p)}</span>`+
     (d?`<span class="save">Discount</span><span class="n save">${d} % off</span>`:"")+
-    `<span>${st.ship==="delivery"?"Delivery":"Pickup"}</span><span class="n">${ship?kr(ship):"Free"}</span>`+
+    (ship?`<span>Frimærke</span><span class="n">${kr(ship)}</span>`:"")+
     `<span class="tot">Total</span><span class="n tot">${kr(s.p+ship)}</span>`;
   document.getElementById("payBtn").textContent=`Pay ${kr(s.p+ship)}`;
 };
 
 document.getElementById("order").addEventListener("submit",e=>{
   e.preventDefault();
-  const url=LINKS[`${st.kind}-${st.g}-${st.ship}`];if(!url)return;
+  const key=st.kind==="mix"?`mix-${st.g}-${st.c}-${st.ship}`:`${st.kind}-${st.g}-${st.ship}`;
+  const url=LINKS[key];if(!url)return;
   const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 });
 
